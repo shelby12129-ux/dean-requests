@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from typing import Optional
 
 
-
 @dataclass
 class User:
     """Пользователь системы."""
@@ -23,7 +22,7 @@ def authenticate(username: str, password: str) -> Optional[User]:
     """Проверяет учётные данные."""
     if not username or not password:
         return None
-    
+
     record = _USERS.get(username)
     if record is None or record["password"] != password:
         return None
