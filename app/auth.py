@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from typing import Optional
-from app.validators import is_valid_email
+
 
 
 @dataclass
@@ -21,7 +21,7 @@ _USERS = {
 
 def authenticate(username: str, password: str) -> Optional[User]:
     """Проверяет учётные данные."""
-        if not username or not password:
+    if not username or not password:
         return None
     
     record = _USERS.get(username)
