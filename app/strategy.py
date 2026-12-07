@@ -8,6 +8,7 @@
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+import secrets
 from typing import List, Optional
 
 
@@ -48,11 +49,10 @@ class RandomStrategy(AssignmentStrategy):
     """
 
     def choose(self, executors: List[Executor]) -> Optional[Executor]:
-        import random
         available = [e for e in executors if e.on_duty]
         if not available:
             return None
-        return random.choice(available)
+        return secrets.choice(available)
 
 
 class ManualStrategy(AssignmentStrategy):
