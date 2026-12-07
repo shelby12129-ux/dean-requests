@@ -52,7 +52,7 @@ class RandomStrategy(AssignmentStrategy):
         available = [e for e in executors if e.on_duty]
         if not available:
             return None
-        return random.choice(available)
+        return secrets.choice(available)
 
 
 class ManualStrategy(AssignmentStrategy):
