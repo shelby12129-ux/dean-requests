@@ -1,0 +1,80 @@
+@startuml
+title Диаграмма классов системы «Заявки деканата»
+
+enum RequestStatus {
+  NEW
+  IN_PROGRESS
+  DONE
+  CLOSED
+  CANCELLED
+}
+
+class User {
+  +username: str
+  +role: str
+}
+
+class Request {
+  +request_id: int
+  +student_name: str
+  +description: str
+  +status: RequestStatus
+  +created_at: date
+  +executor: Optional[str]
+}
+
+class Executor {
+  +name: str
+  +open_requests: int
+  +on_duty: bool
+}
+
+class RequestService {
+  -_requests: List[Request]
+  -_next_id: int
+  +register(student_name: str, description: str): Request
+  +get_all(): List[Request]
+  +find_by_student(student_name: str): List[Request]
+  +assign_executor(request_id: int, executor: str): Request
+  +close(request_id: int): Request
+}
+
+interface AssignmentStrategy {
+  +choose(executors: List[Executor]): Optional[Executor]
+}
+
+class LeastLoadedStrategy implements AssignmentStrategy {
+  +choose(executors: List[Executor]): Optional[Executor]
+}
+
+class RandomStrategy implements AssignmentStrategy {
+  +choose(executors: List[Executor]): Optional[Executor]
+}
+
+class ManualStrategy implements AssignmentStrategy {
+  -executor_name: str
+  +choose(executors: List[Executor]): Optional[Executor]
+}
+
+class AssignmentContext {
+  -_strategy: AssignmentStrategy
+  +set_strategy(strategy: AssignmentStrategy): void
+  +assign(executors: List[Executor]): Optional[Executor]
+}
+
+interface Notifier {
+  +send(recipient: str, message: str): bool
+}
+
+class EmailNotifier implements Notifier {
+  +sender: str
+  -_log: List[str]
+  +send(recipient: str, message: str): bool
+}
+
+RequestService "1" *-- "0..*" Request : управляет
+Request --> RequestStatus : имеет статус
+AssignmentContext o-- AssignmentStrategy : использует
+AssignmentStrategy ..> Executor : выбирает
+RequestService ..> Notifier : уведомляет через
+@enduml
