@@ -8,9 +8,12 @@ from datetime import date
 from enum import Enum
 from typing import List, Optional
 
+from app.validators import is_valid_description, is_valid_request_date
+
 
 class RequestStatus(Enum):
     """Статусы заявки."""
+
     NEW = "Новая"
     IN_PROGRESS = "В работе"
     DONE = "Выполнена"
@@ -21,6 +24,7 @@ class RequestStatus(Enum):
 @dataclass
 class Request:
     """Заявка студента."""
+
     request_id: int
     student_name: str
     description: str
@@ -38,13 +42,20 @@ class RequestService:
 
     def register(self, student_name: str, description: str) -> Request:
         """Регистрирует новую заявку."""
-        if not student_name or not description:
+        if not student_name or not student_name.strip():
             raise ValueError("Имя студента и описание обязательны")
+        if not is_valid_description(description):
+            raise ValueError("Некорректное описание заявки")
+
+        today = date.today()
+        if not is_valid_request_date(today):
+            raise ValueError("Некорректная дата заявки")
 
         request = Request(
             request_id=self._next_id,
             student_name=student_name,
             description=description,
+            created_at=today,
         )
         self._requests.append(request)
         self._next_id += 1
