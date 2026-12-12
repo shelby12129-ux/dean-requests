@@ -24,7 +24,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Проверка линтером ruff
-        run: ruff check app/
+        run: ruff check app/ app.py
 
-      - name: Запустить тесты
-        run: pytest -v
+      - name: Запустить тесты с проверкой покрытия
+        run: pytest -v --cov=app --cov-report=term-missing --cov-fail-under=60
