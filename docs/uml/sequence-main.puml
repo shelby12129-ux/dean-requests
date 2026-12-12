@@ -1,0 +1,34 @@
+@startuml
+title Диаграмма последовательности: регистрация заявки и назначение исполнителя
+
+actor Студент as Student
+actor Сотрудник as Staff
+participant "Web App (app.py)" as App
+participant "Auth (app/auth.py)" as Auth
+participant "RequestService" as Service
+participant "AssignmentContext" as Strategy
+participant "EmailNotifier" as Notifier
+
+Student -> App : POST /login (username, password)
+App -> Auth : authenticate(username, password)
+Auth --> App : User + session token
+App --> Student : 200 OK (token)
+
+Student -> Service : register(student_name, description)
+Service -> Service : validate description & date
+Service --> Student : Request (status = NEW)
+
+Staff -> App : GET /requests (Bearer token)
+App -> Auth : get_user_by_token(token) & has_access()
+Auth --> App : OK (role = employee)
+App -> Service : get_all()
+Service --> App : Список заявок
+App --> Staff : 200 OK (JSON)
+
+Staff -> Strategy : assign(executors)
+Strategy --> Staff : Выбранный Executor
+Staff -> Service : assign_executor(request_id, executor.name)
+Service -> Notifier : send(student_email, "Статус изменён на «В работе»")
+Notifier --> Service : True
+Service --> Staff : Request (status = IN_PROGRESS)
+@enduml
