@@ -37,6 +37,7 @@ class RequestService:
     """Сервис управления заявками."""
 
     def __init__(self) -> None:
+         """Инициализирует сервис пустым списком заявок."""
         self._requests: List[Request] = []
         self._next_id = 1
 
