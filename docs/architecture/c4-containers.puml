@@ -1,0 +1,24 @@
+@startuml c4-containers
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title C4: Диаграмма контейнеров — Система учёта заявок студентов в деканате
+
+Person(student, "Студент")
+Person(employee, "Сотрудник деканата")
+Person(admin, "Администратор")
+
+System_Boundary(system, "Система учёта заявок") {
+  Container(web, "Веб-клиент", "HTML/CSS/JS", "Интерфейс для подачи и обработки заявок")
+  Container(app, "Сервер приложения", "Python, Flask", "Бизнес-логика: регистрация заявок, назначение исполнителя, отчёты")
+  ContainerDb(db, "База данных", "SQLite", "Хранение заявок, пользователей и справочников")
+  Container(email, "Почтовый сервис", "SMTP", "Отправка уведомлений студентам")
+}
+
+Rel(student, web, "Использует", "HTTPS")
+Rel(employee, web, "Использует", "HTTPS")
+Rel(admin, web, "Использует", "HTTPS")
+Rel(web, app, "Вызывает API", "HTTPS/JSON")
+Rel(app, db, "Читает/пишет", "SQL")
+Rel(app, email, "Отправляет уведомления", "SMTP")
+
+@enduml
