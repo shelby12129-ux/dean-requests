@@ -37,6 +37,7 @@ class RequestService:
     """Сервис управления заявками."""
 
     def __init__(self) -> None:
+        """Инициализирует сервис пустым списком заявок."""
         self._requests: List[Request] = []
         self._next_id = 1
 
@@ -87,6 +88,7 @@ class RequestService:
         return request
 
     def _find(self, request_id: int) -> Request:
+        """Находит заявку по номеру."""
         for r in self._requests:
             if r.request_id == request_id:
                 return r
