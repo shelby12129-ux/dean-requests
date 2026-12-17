@@ -24,11 +24,8 @@ select = ["E", "W", "F", "I", "N", "D", "S"]
 
 # Исключения
 ignore = [
-    "D100",
-    "D104",
     "D107",
-    "D102",
-    "S101",
+    "D102", 
 ]
 
 [tool.ruff.lint.pydocstyle]
