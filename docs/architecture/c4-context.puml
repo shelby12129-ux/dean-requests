@@ -1,0 +1,21 @@
+@startuml c4-context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title C4: Диаграмма контекста — Система учёта заявок студентов в деканате
+
+Person(student, "Студент", "Подаёт заявки, следит за статусом")
+Person(employee, "Сотрудник деканата", "Обрабатывает заявки, назначает исполнителей")
+Person(admin, "Администратор", "Управляет справочниками и пользователями")
+
+System(system, "Система учёта заявок", "Веб-приложение для подачи, обработки и отслеживания заявок")
+
+System_Ext(email, "Email-сервис (SMTP)", "Отправка уведомлений студентам")
+System_Ext(db, "База данных", "Хранение заявок и справочников")
+
+Rel(student, system, "Подаёт заявку, смотрит статус", "HTTPS")
+Rel(employee, system, "Обрабатывает заявки, назначает исполнителя", "HTTPS")
+Rel(admin, system, "Управляет справочниками и пользователями", "HTTPS")
+Rel(system, email, "Отправляет уведомления", "SMTP")
+Rel(system, db, "Хранит и читает данные", "SQL")
+
+@enduml
