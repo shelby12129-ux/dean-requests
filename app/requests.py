@@ -74,7 +74,10 @@ class RequestService:
         """Назначает исполнителя на заявку."""
         request = self._find(request_id)
         if request.status != RequestStatus.NEW:
-            raise ValueError("Назначить можно только новую заявку")
+            raise ValueError(
+                "Нельзя назначить исполнителя: заявка должна быть в статусе NEW. "
+                f"Текущий статус: {request.status.value}."
+            )
         request.executor = executor
         request.status = RequestStatus.IN_PROGRESS
         return request
